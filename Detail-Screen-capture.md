@@ -32,12 +32,12 @@ This button is disabled if there is no screen region selected or if there is alr
 Optional, use **File > Save Raw Images** to save the captured images to a folder.
 
 Choosing the filename **foo.png** creates a series of files like
-
-foo_0001.png
-foo_0002.png
-foo_0003.png
-...
-
+<br>
+<br>foo_0001.png
+<br>foo_0002.png
+<br>foo_0003.png
+<br>...
+<br>
 **Please note:**
 
 Capturing not a movie but an application (i.e. to improve your documentation) might result in a lot of identical images. Ganimed is aware of that, but when 'saving raw images' the original captured image sequence is written with it´s original index numbers. This is done on purpose.
