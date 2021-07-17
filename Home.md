@@ -58,7 +58,7 @@ The sliders are quite self-explanatory.
 
 For more information please see:
 
-  [Select images](https://github.com/Moon70/Ganimed/wiki/Ganimed-Editor)
+  [Editor](https://github.com/Moon70/Ganimed/wiki/Ganimed-Editor)
 
 
 
