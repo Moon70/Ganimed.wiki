@@ -1,6 +1,9 @@
 Welcome to the Ganimed wiki!
 
-Ganimed is a tool to create either an **animated GIF** or an **animated PNG** from a series of single image files.
+Ganimed is a tool to create an **animated GIF** or an **animated PNG**
+
+- either from **images captured from screen**
+- or from a **series of single image files** (i.e. extracted from a video or a bunch of stop-motion photos)
 
 
 
@@ -8,126 +11,78 @@ Ganimed is a tool to create either an **animated GIF** or an **animated PNG** fr
 
 
 
-How to create an animated GIF or PNG from a movie sequence:
+__Features:__
+
+* capture a desired movie-sqeuence directly from your video player
+* easy cut, crop and resize images and adjust framerate
+* instant feedback in GUI
+* extra delay for last image
+
+
+
+How to create an animated GIF or PNG:
 --
 
-__Ganimed takes a folder and combines it´s image files to an animation.__ So if your starting point is a movie, i.e. a DVD, you must somehow extract the image files of the desired movie sequence to that folder. This can be done with two steps. First, cut out the sequence from the move using a video cutter. Suggestions: XMedia Recode, VirtualDUB, VirtualDUB MPEG2
+First step is to get a series of single images. Either capture them from screen or put them in a folder.
 
-Next, __extract single image files from the movie sequence__ to an empty folder.
+  [How to use the screen-capture feature](https://github.com/Moon70/Ganimed/wiki/Detail-Screen-capture)
 
-  Example: `ffmpeg.exe -y -i TheVideoFile.avi -f image2 -c:v png "image%03d.png"`
+  [How to extract images from a movie](https://github.com/Moon70/Ganimed/wiki/Detail-Extract-images-from-video)
 
 
 
-__Start Ganimed and select the image folder.__ 
+1. ### Select images
 
-![](Ganimed_screenshot.jpg)
+![](Screenshot_Ganimed_Select_images.jpg)
 
+**Images FPS**: Enter the framerate of the existing images (folder) or images you are going to capture.
 
+**Images folder:** If you want to use existing images, select the desired folder.
 
-  
+**Select screen region**: Select the screen region to capture.
 
-In menu, select __Options > Image Type >__ and choose either GIF or PNG.
+**Capture:** Start  screen capturing. The button is disabled if there is no screen region selected or if there is already an animation loaded (use **File > Close Images** in that case). 
 
-This can be changed any time. The preselection is only required so that Ganimed knows how to estimate the filesize. In a future version of Ganimed, both GIF and PNG probably get specific options to play the 'image quality vs file size' game.
+For more information please see:
 
+  [Select images](https://github.com/Moon70/Ganimed/wiki/Ganimed-Select-Images)
+  [How to use the screen-capture feature](https://github.com/Moon70/Ganimed/wiki/Detail-Screen-capture)
 
 
-__Now let´s take a closer look at the GUI, it´s quite self-explaining.__
 
-Image folder
----
+2. ### Editor
 
-The image folder, must not contain any other files.
+![](Screenshot_Ganimed_Editor.jpg)
 
-Image format: Everything that Java can read.
+The sliders are quite self-explanatory.
 
-Still, those images must all have the same size.
+For more information please see:
 
+  [Select images](https://github.com/Moon70/Ganimed/wiki/Ganimed-Editor)
 
 
-Image FPS
---
 
-If your 'source' is a video file, enter the original playback speed in Frames Per Second.
 
-After selecting the first image folder, Ganimed sets this value to 25,- thats just a guess and ok for PAL videos. If your video player says '50 FPS', he´s probably talking about interlace frames, so again, 25 is correct.
+3. ### Options
 
-For a series of stop-motion-photos, 3 is probably a good value to start and play around.
+Use **Options > Image Type** to select either GIF or PNG.
 
-This value is only used to calculate the correct animation delay (the time between two images) after loading the images.
+![](Screenshot_Ganimed_Options_GIF.jpg)
 
+**Colour quantizer**
 
+There´s still only 'Median Cut' so there´s nothing to select. I intend to add 'Octree', but that´s not really on top of my list :-)
 
-Cut left/right
---
 
-These sliders are used to skip some of the first (left) or last (right) images. This might be helpful when creating a 'perfect looping' animation.
 
+For more information please see:
 
+  [Options](https://github.com/Moon70/Ganimed/wiki/Ganimed-Options)
 
-Crop top/bottom/left/right
---
 
-Crop the according part of the image.
 
-I.e., use 'Crop top' and 'Crop bottom' to get rid of the 'black cinemascope bars' of a movie.
 
 
-
-Resize
---
-
-It simply does what it says :-)
-
-
-
-Anim FPS
---
-
-The Frames Per Second of the animation file (GIF or PNG).
-
-For a source animation of 25 FPS, and an animation framerate of 12 FPS, each second image gets skipped.
-
-Play around with this value to get both a good animation and a short filesize.
-
-Changing this value recalculates 'Anim delay'.
-
-For a series of stop-motion-images, set this value to maximum, which is 'Images FPS', to avoid skipping of images. Adjust the animation speed by changing 'Images FPS' and 'Anim delay'.
-
-
-
-Anim delay
---
-
-The animation delay, the time in milliseconds between two images. This value gets calculated when changing 'Anim FPS'.
-
-
-
-End delay
---
-
-To add some extra delay to the last image, before repeating the animation.
-
-
-
-__Additional notes:__
-
-- WYSIWYG or not WYSIWYG, that´s the question.
-  Concerning size and playback speed, yes, at least if your CPU isn´t overloaded with other duties.
-
-  Concerning image quality (GIF), no. While the original images (probably truecolor) are shown in Ganimed, they have to be converted to 256-color-palette-images (after cropping) at the end, when creating the GIF file.
-
-- Color reduction (GIF)
-  While testing, i noticed that Java´s color quantizer often delivered...let´s say unexpected (not to say ugly) results.
-
-  Thats why Ganimed uses it´s own algorithm, [GPAC](https://github.com/Moon70/GPAC), based on 'Median Cut'.
-
-
-
-
-
-
-Hope Ganimed is useful to you :-)
+#### Hope Ganimed is useful to you :-)
 
 ![](ThankYouVeryMuch.gif)
